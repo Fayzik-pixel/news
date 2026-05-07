@@ -10,7 +10,7 @@ def index():
 
 @app.route('/category/<slug>')
 def category(slug):
-    categories = get_news_by_category()
+    categories = get_all_categories()
     news = get_news_by_category(slug)
     current = next((c for c in categories if c[2] == slug), None)
     return render_template('category.html',
