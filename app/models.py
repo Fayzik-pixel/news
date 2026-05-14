@@ -25,7 +25,7 @@ def save_news(title, content, url, image_url, published_at, category_id, source_
     conn.close()
     return result[0] if result else None
 
-def get_news_by_category(slug, limit=0):
+def get_news_by_category(slug, limit=20):
     conn = get_connection()
     cursor = conn.cursor()
     cursor.execute(""" 
